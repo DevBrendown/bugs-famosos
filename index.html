@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bugs Famosos na História do Software</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A single-page application designed as an interactive timeline. The user journey begins with a captivating story of the 'first bug' to set the historical context. The main interface features a horizontal, clickable timeline of iconic bugs. Selecting a bug on the timeline dynamically updates a central content area with its story, impact, and lessons learned. This is paired with a donut chart that categorizes the bugs by type, offering an analytical overview. This structure was chosen to transform a linear historical narrative into an exploratory experience, allowing the user (or the talk's audience) to jump between stories easily, making the content more engaging and digestible than a simple list. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: The very first documented 'bug'. Goal: Engage/Inform. Viz/Method: Styled HTML/CSS card resembling a logbook entry. Interaction: Static display. Justification: Provides a strong, memorable opening for the presentation.
+        - Report Info: Chronological list of famous bugs. Goal: Navigate/Organize. Viz/Method: Interactive timeline using styled HTML divs. Interaction: Click to select a bug. Justification: Provides an intuitive main navigation that visualizes the historical progression of software failures.
+        - Report Info: Details of each bug (story, impact). Goal: Inform. Viz/Method: Dynamically updated text blocks. Interaction: Content changes based on timeline selection. Justification: Focuses user attention on one story at a time, preventing information overload.
+        - Report Info: Root cause of each bug. Goal: Compare/Analyze. Viz/Method: Donut Chart (Chart.js/Canvas). Interaction: Hover tooltips. Justification: Offers a high-level analytical perspective, showing that failures stem from different types of errors (e.g., data type, logic), which is a key lesson in software engineering.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#4A4A4A] mb-2">Bugs Famosos</h1>
+            <p class="text-lg text-[#6A6A6A]">Uma viagem interativa pelos erros que moldaram a engenharia de software.</p>
+        </header>
+
+        <main>
+            <!-- Seção do Primeiro Bug -->
+            <section id="first-bug" class="mb-16">
+                 <div class="bg-white p-8 rounded-lg shadow-lg border border-gray-200 max-w-4xl mx-auto">
+                    <h2 class="text-3xl font-bold text-[#4A4A4A] mb-4 text-center">A Origem de Tudo: O Primeiro "Bug"</h2>
+                    <p class="text-[#6A6A6A] mb-6 text-center">
+                        Antes de explorarmos os bugs de software, é fascinante conhecer a origem do termo. A história nos leva a 9 de setembro de 1947, quando a equipe da pioneira da computação Grace Hopper investigava uma falha no computador Mark II. A causa? Uma mariposa presa em um dos relés.
+                    </p>
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="md:w-1/2 text-[#4A4A4A]">
+                            <p class="mb-4">O inseto foi cuidadosamente removido e colado no diário de bordo com a anotação: "First actual case of bug being found." (Primeiro caso real de um bug sendo encontrado).</p>
+                            <p>Embora o termo "bug" já fosse usado por engenheiros para descrever falhas, este evento popularizou sua aplicação no mundo da computação. A partir daí, um "bug" passou a significar qualquer erro ou falha em um sistema, seja ele de hardware ou, mais comumente, de software.</p>
+                        </div>
+                         <div class="md:w-1/2 bg-[#F7F5F2] p-4 rounded-md border border-[#E0DACE]">
+                            <img src="mariposa-bug.png" alt="Logbook com a mariposa, o primeiro bug de computador documentado" class="rounded-md w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x400/F7F5F2/4A4A4A?text=Primeiro+Bug';">
+                            <p class="text-center text-sm text-[#6A6A6A] mt-2">Página do diário de bordo com a mariposa encontrada.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Interativa -->
+            <section id="interactive-timeline" class="bg-white p-8 rounded-lg shadow-lg border border-gray-200">
+                <h2 class="text-3xl font-bold text-[#4A4A4A] mb-4 text-center">A Linha do Tempo dos Bugs Icônicos</h2>
+                <p class="text-[#6A6A6A] mb-10 text-center max-w-3xl mx-auto">
+                    A história do software é também a história de suas falhas. Muitos desses erros tiveram consequências drásticas, custando fortunas, missões espaciais e, em alguns casos, vidas. Explore a linha do tempo abaixo para descobrir as histórias por trás dos bugs mais famosos e as lições que eles nos ensinaram. Clique em um evento para ver os detalhes.
+                </p>
+
+                <div id="timeline-container" class="relative w-full mb-12">
+                    <div class="timeline-line"></div>
+                    <div id="timeline-events" class="flex justify-between items-center">
+                        <!-- Eventos da timeline serão inseridos aqui pelo JavaScript -->
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+                    <div id="bug-details" class="lg:col-span-3">
+                        <!-- Detalhes do bug serão inseridos aqui pelo JavaScript -->
+                    </div>
+                    <div class="lg:col-span-2">
+                        <div class="p-6 rounded-lg bg-[#F7F5F2] border border-[#E0DACE]">
+                            <h3 class="text-xl font-bold text-[#4A4A4A] mb-4 text-center">Tipos de Erros</h3>
+                            <p class="text-[#6A6A6A] text-sm text-center mb-4">
+                                Os bugs nesta linha do tempo podem ser classificados em diferentes categorias. Este gráfico mostra a distribuição dos tipos de erro, ilustrando que as falhas de software têm diversas origens.
+                            </p>
+                            <div class="chart-container">
+                                <canvas id="bugTypesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="text-center mt-12 text-sm text-gray-500">
+            <p>Desenvolvido como material de apoio para talks sobre Engenharia de Software.</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
